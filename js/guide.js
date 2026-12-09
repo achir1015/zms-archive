@@ -10,7 +10,7 @@
   G.menu = function () {
     let close;
     const box = h('div', {}, h('p', { class: 'hint' }, '選一個主題，小柯會一邊用語音說明一邊示範，講完自動接下一課。教學中可以按「下一句」、「上一句」或「結束」。'),
-      (global.ZC_LESSONS || []).map((L, i) => h('div', { class: 'lesson', onclick: () => { close(); G.playFrom(i); } },
+      lessonList().map((L, i) => h('div', { class: 'lesson', onclick: () => { close(); G.playFrom(i); } },
         h('div', { class: 'n' }, String(i + 1)), h('div', {}, h('b', {}, L.title), h('small', {}, L.desc)))),
       h('div', { class: 'lesson', onclick: () => { close(); G.playFrom(0); } }, h('div', { class: 'n' }, '▶'), h('div', {}, h('b', {}, '全部從頭播放'), h('small', {}, '約 5 分鐘'))));
     close = UI.dialog({ title: '🔊 語音動態教學', width: '500px', body: box, buttons: [] });
@@ -24,9 +24,12 @@
     if (ok) G.playFrom(0);
   };
 
+  /** only: 'desktop'／'web' 的課只在電腦版／線上與手機版出現 */
+  function lessonList() { return (global.ZC_LESSONS || []).filter((L) => !L.only || (L.only === 'web') === !global.Platform.desktop); }
+
   G.playFrom = async function (i) {
     const my = ++chain;
-    const ls = global.ZC_LESSONS || [];
+    const ls = lessonList();
     for (let k = Math.max(0, i); k < ls.length; k++) {
       const r = await G.play(ls[k].id, true);
       if (r === 'stop' || my !== chain) break;
@@ -52,7 +55,7 @@
   G.play = async function (id, inChain) {
     if (!inChain) chain++;
     G.stop();
-    const L = (global.ZC_LESSONS || []).find((x) => x.id === id);
+    const L = lessonList().find((x) => x.id === id);
     if (!L) return;
     const me = (cur = { stop: false, idx: 0, audio: null, wake: null });
     const hole = h('div', { class: 'guide-hole' });

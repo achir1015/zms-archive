@@ -30,3 +30,5 @@ python -m venv .venv
 ## 授權
 
 MIT。使用的元件：py7zr（LGPL-2.1+）、pyzipper（MIT）、KicomAV（MIT）、rarfile（ISC）、pikepdf（MPL-2.0）、imageio-ffmpeg（BSD）、pywebview（BSD）、MariaDB（GPL-2.0，獨立程式）。
+
+線上版／手機版的壓縮引擎是 [7z-wasm](https://github.com/use-strict/7z-wasm)（7-Zip 的 WebAssembly 版，GNU LGPL；RAR 解壓縮受 unRAR 授權限制，不能用來製作 RAR 壓縮程式），未經修改放在 `vendor/7z/`，授權全文見 `vendor/7z/License.txt` 與 `unRarLicense.txt`。

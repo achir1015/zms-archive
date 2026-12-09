@@ -34,7 +34,6 @@
       nav.addEventListener('wheel', (e) => { if (nav.scrollWidth > nav.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { nav.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
     }
     for (const [p, label, func] of TABS) {
-      if (!P.desktop && !['home', 'admin'].includes(p)) continue;
       if (func && !P.can(func, 1)) continue;
       nav.append(h('button', { 'data-p': p, onclick: () => App.go(p) }, label, p === 'tasks' ? h('span', { class: 'badge-n hide', id: 'jobBadge' }) : null));
     }

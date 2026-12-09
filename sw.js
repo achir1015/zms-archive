@@ -3,7 +3,7 @@
  * 策略：網路優先（拿到新版就更新快取），沒網路時用快取。教學語音第一次播放時才快取。
  * 改版時 CACHE 版本號要和 js/version.js 一起改，舊快取會被清掉。
  */
-const CACHE = 'zc-0.9.0';
+const CACHE = 'zc-1.0.0';
 const CORE = [
   './',
   'index.html',
@@ -31,6 +31,13 @@ const CORE = [
   'js/pages/workflow.js',
   'js/lessons.js',
   'js/guide.js',
+  'js/online/zipjs.js',
+  'js/online/engine.js',
+  'js/online/store.js',
+  'js/online/pages.js',
+  'js/online/worker.js',
+  'vendor/7z/7zz.umd.js',
+  'vendor/7z/7zz.wasm',
 ];
 
 self.addEventListener('install', (e) => {

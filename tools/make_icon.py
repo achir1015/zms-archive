@@ -134,6 +134,22 @@ def main():
     ico_big[0].save(os.path.join(HERE, "packaging", "icon.ico"), sizes=[(256, 256), (128, 128), (64, 64), (48, 48), (32, 32), (24, 24), (16, 16)],
                     append_images=ico_big[1:] + ico_small)
     small.resize((48, 48), Image.LANCZOS).save(os.path.join(HERE, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+    # 手機 App：iOS 圖示不可透明（底色填滿）、Android 各密度、iPhone 線上安裝頁
+    def opaque(n):
+        bg = Image.new("RGBA", (n, n), (22, 70, 140, 255))
+        bg.alpha_composite(big.resize((n, n), Image.LANCZOS))
+        return bg.convert("RGB")
+    ios_set = os.path.join(HERE, "apps", "ios", "ZMSArchive", "Assets.xcassets", "AppIcon.appiconset")
+    if os.path.isdir(ios_set):
+        opaque(1024).save(os.path.join(ios_set, "icon-1024.png"))
+    for d, n in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)):
+        out = os.path.join(HERE, "apps", "android", "res", "mipmap-" + d)
+        if os.path.isdir(out):
+            big.resize((n, n), Image.LANCZOS).save(os.path.join(out, "ic_launcher.png"))
+    page = os.path.join(HERE, "ios")
+    os.makedirs(page, exist_ok=True)
+    for n in (57, 180, 512):
+        opaque(n).save(os.path.join(page, "icon-%d.png" % n))
     print("完成")
 
 

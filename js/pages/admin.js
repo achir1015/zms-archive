@@ -29,7 +29,7 @@
         h('div', { class: 'about' }, h('img', { src: 'icons/icon-192.png', alt: '' }), h('div', {},
           h('p', {}, '版本 ', h('b', {}, global.ZC_VERSION), '　', P.desktop ? '電腦版（內建 MariaDB 資料庫）' : P.mobileApp ? '手機版' : '線上版'),
           h('p', {}, '開發：吳玉柱 先生 與 Claude AI Opus 5.5'),
-          h('p', { class: 'muted small' }, '壓縮引擎：Python zipfile／pyzipper（AES）／py7zr／tarfile、Windows 內建 bsdtar（libarchive），可選用 7-Zip。掃毒：Microsoft Defender、KicomAV（開源防毒，MIT）與內建規則。密碼庫概念參考 long_Decompress。教學語音以 IndexTTS 依真人聲音樣本產生。'))),
+          h('p', { class: 'muted small' }, '壓縮引擎：Python zipfile／pyzipper（AES）／py7zr／tarfile、Windows 內建 bsdtar（libarchive），可選用 7-Zip。掃毒：Microsoft Defender、KicomAV（開源防毒，MIT）與內建規則。密碼庫概念參考 long_Decompress。線上版／手機版引擎：7z-wasm（7-Zip WebAssembly，LGPL；RAR 依 unRAR 授權）。教學語音以 IndexTTS 依真人聲音樣本產生。'))),
         h('div', { class: 'acts' },
           h('button', { class: 'primary', onclick: () => global.App.checkUpdate(true) }, '🔄 檢查更新'),
           P.desktop ? h('button', { onclick: async () => { try { await P.api('shortcut'); UI.toast('已在桌面建立捷徑', 'ok'); } catch (e) { UI.toast(e.message, 'err'); } } }, '🖥 建立桌面捷徑') : null,

@@ -22,7 +22,7 @@ ISCC = [os.path.expandvars(r"%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe"),
 PY = os.path.join(HERE, ".venv", "Scripts", "python.exe")
 ENV = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
 SITE_ITEMS = ["index.html", "manifest.webmanifest", "favicon.ico", "version.json", "css", "js", "icons",
-              "assets"]
+              "assets", "vendor"]
 
 
 def check_versions():
